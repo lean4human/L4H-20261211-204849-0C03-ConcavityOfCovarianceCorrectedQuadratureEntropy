@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204849-0C03-ConcavityOfCovarianceCorrectedQuadratureEntropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix any $\\hbar>0$ and consider a single bosonic mode with canonical position and momentum quadratures $\\hat x$ and $\\hat p$, with $[\\hat x,\\hat p]=i\\hbar I$. For a density operator $\\rho$ on $L^2(\\mathbb R)$, let $W_{\\rho,x}$ and $W_{\\rho,p}$ be the position and momentum probability densities, equivalently the two marginals of the state's Wigner function. Define\n$$\nh(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt,\n\\qquad\nF(\\rho)=h(W_{\\rho,x})+h(W_{\\rho,p})\n  -\\frac12\\ln\\!\\left(\\frac{\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)}{\\det\\gamma(\\rho)}\\right).\n$$\nHere $\\gamma(\\rho)$ is the central covariance matrix. Its diagonal entries $\\sigma_x^2(\\rho)$ and $\\sigma_p^2(\\rho)$ are the two variances. Its off-diagonal entry is the symmetrized covariance\n$$\n\\sigma_{xp}(\\rho)=\\tfrac12\\langle\\hat x\\hat p+\\hat p\\hat x\\rangle_\\rho\n  -\\langle\\hat x\\rangle_\\rho\\langle\\hat p\\rangle_\\rho,\n\\qquad\n\\det\\gamma(\\rho)=\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)-\\sigma_{xp}(\\rho)^2 .\n$$\nThe symmetrized second moment is read in the quadratic-form sense when only the two quadrature second moments are known to be finite.\n\nIs $F$ concave on its domain? That is, for every pair of one-mode states $\\rho_1,\\rho_2$ and every $\\lambda\\in[0,1]$ for which all three functional values are defined, does\n$$\nF\\bigl(\\lambda\\rho_1+(1-\\lambda)\\rho_2\\bigr)\\ge\n  \\lambda F(\\rho_1)+(1-\\lambda)F(\\rho_2)\n$$\nhold?",
+          "title": "Hertz–Jabbour–Cerf conjecture on concavity of covariance-corrected quadrature entropy",
+          "value": "Concavity is the premise used in the paper to pass from bounds on pure states to a bound on their mixtures."
+        },
+        "zh": {
+          "statement": "任取 $\\hbar>0$，考虑一个玻色模式，其位置和动量正交分量 $\\hat x$ 和 $\\hat p$ 满足 $[\\hat x,\\hat p]=i\\hbar I$。对 $L^2(\\mathbb R)$ 上的密度算符 $\\rho$，记 $W_{\\rho,x}$ 和 $W_{\\rho,p}$ 为位置和动量的概率密度，即该态的维格纳函数的两个边缘密度。定义\n$$\nh(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt,\n\\qquad\nF(\\rho)=h(W_{\\rho,x})+h(W_{\\rho,p})\n  -\\frac12\\ln\\!\\left(\\frac{\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)}{\\det\\gamma(\\rho)}\\right).\n$$\n这里 $\\gamma(\\rho)$ 是中心协方差矩阵。其对角元 $\\sigma_x^2(\\rho)$ 和 $\\sigma_p^2(\\rho)$ 为两个方差，非对角元为对称化协方差\n$$\n\\sigma_{xp}(\\rho)=\\tfrac12\\langle\\hat x\\hat p+\\hat p\\hat x\\rangle_\\rho\n  -\\langle\\hat x\\rangle_\\rho\\langle\\hat p\\rangle_\\rho,\n\\qquad\n\\det\\gamma(\\rho)=\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)-\\sigma_{xp}(\\rho)^2 .\n$$\n当只知道两个正交分量的二阶矩有限时，按二次型解释对称化二阶矩。\n\n$F$ 在其定义域上是否为凹函数？也就是说，对任意一对单模态 $\\rho_1,\\rho_2$ 及任意 $\\lambda\\in[0,1]$，只要三个泛函值均有定义，是否总有\n$$\nF\\bigl(\\lambda\\rho_1+(1-\\lambda)\\rho_2\\bigr)\\ge\n  \\lambda F(\\rho_1)+(1-\\lambda)F(\\rho_2)\n$$\n？",
+          "title": "赫茨、雅布尔和瑟夫关于协方差修正的正交分量熵凹性的猜想",
+          "value": "原文以凹性为前提，试图把纯态上的下界推广到混合态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anaelle Hertz",
+          "Michael G. Jabbour",
+          "Nicolas J. Cerf"
+        ],
+        "locator": "Section Three, subsection C, Equation Thirty-Three on page six and the discussion following Equation Fifty-Two on page eight. Appendix A, subsection Three, pages eleven to thirteen.",
+        "path": "README.md",
+        "prior_credit": "Hertz, Jabbour and Cerf raised the general concavity question. The Trureturing dossier gives a counterexample from two displaced vacuum states in its discussion of concavity.",
+        "revision": "78b3489fcd9d870c329291bda871dbb32642782c",
+        "sha256": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293"
+      },
+      "state": "preparing",
+      "target_digest": "05931096df021252d03f1e69e3fad02ac7c7bb5b1ea72a43bc543969ccc06fff"
+    }
+  }
 }
