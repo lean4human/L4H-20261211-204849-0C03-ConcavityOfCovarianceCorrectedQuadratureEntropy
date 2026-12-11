@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix any $\\hbar>0$ and consider a single bosonic mode with canonical position and momentum quadratures $\\hat x$ and $\\hat p$, with $[\\hat x,\\hat p]=i\\hbar I$. For a density operator $\\rho$ on $L^2(\\mathbb R)$, let $W_{\\rho,x}$ and $W_{\\rho,p}$ be the position and momentum probability densities, equivalently the two marginals of the state's Wigner function. Define",
+      "id": "state-and-quadratures",
+      "lean_fragment": "  ∀ (hbar : ℝ), 0 < hbar →\n    let integral (f : ℝ → ℝ) : ℝ :=\n      MeasureTheory.integral MeasureTheory.MeasureSpace.volume f\n    let finite (f : ℝ → ℝ) : Prop :=\n      MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume\n    let fourier (chirp : ℝ) (wave : ℝ → ℂ) (p : ℝ) : ℂ :=\n      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun x : ℝ =>\n        Complex.exp ((((chirp * x ^ 2 / 2 - p * x) / hbar : ℝ) : ℂ) * Complex.I) * wave x)) /\n        (↑(Real.sqrt (2 * Real.pi * hbar)) : ℂ)\n    let validEnsemble (weights : ℕ → ℝ) (waves : ℕ → ℝ → ℂ) : Prop :=\n      (∀ i, 0 ≤ weights i) ∧ Summable weights ∧ tsum weights = 1 ∧\n      (∀ i, MeasureTheory.Integrable (waves i) MeasureTheory.MeasureSpace.volume ∧\n        finite (fun x => ‖waves i x‖ ^ 2) ∧ integral (fun x => ‖waves i x‖ ^ 2) = 1)\n    let density (weights : ℕ → ℝ) (waves : ℕ → ℝ → ℂ) (q : ℝ) : ℝ :=\n      tsum (fun i : ℕ => weights i * ‖waves i q‖ ^ 2)\n    let quadratureLaws (weights : ℕ → ℝ) (waves : ℕ → ℝ → ℂ) :\n        (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ) :=\n      (density weights waves, density weights (fun i => fourier 0 (waves i)),\n        density weights (fun i => fourier 1 (waves i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt,\n\\qquad\nF(\\rho)=h(W_{\\rho,x})+h(W_{\\rho,p})\n  -\\frac12\\ln\\!\\left(\\frac{\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)}{\\det\\gamma(\\rho)}\\right).",
+      "id": "entropy-and-functional",
+      "lean_fragment": "    let entropyIntegrand (f : ℝ → ℝ) (q : ℝ) : ℝ := f q * Real.log (f q)\n    let defined (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : Prop :=\n      finite (fun q => q ^ 2 * laws.1 q) ∧\n      finite (fun q => q ^ 2 * laws.2.1 q) ∧\n      finite (fun q => q ^ 2 * laws.2.2 q) ∧\n      finite (entropyIntegrand laws.1) ∧ finite (entropyIntegrand laws.2.1) ∧\n      0 < variance laws.1 ∧ 0 < variance laws.2.1 ∧ 0 < determinant laws\n    let functional (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : ℝ :=\n      -(integral (entropyIntegrand laws.1)) - integral (entropyIntegrand laws.2.1) -\n        (1 / 2 : ℝ) * Real.log (variance laws.1 * variance laws.2.1 / determinant laws)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\gamma(\\rho)$ is the central covariance matrix. Its diagonal entries $\\sigma_x^2(\\rho)$ and $\\sigma_p^2(\\rho)$ are the two variances. Its off-diagonal entry is the symmetrized covariance\n$$\n\\sigma_{xp}(\\rho)=\\tfrac12\\langle\\hat x\\hat p+\\hat p\\hat x\\rangle_\\rho\n  -\\langle\\hat x\\rangle_\\rho\\langle\\hat p\\rangle_\\rho,\n\\qquad\n\\det\\gamma(\\rho)=\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)-\\sigma_{xp}(\\rho)^2 .\n$$\nThe symmetrized second moment is read in the quadratic-form sense when only the two quadrature second moments are known to be finite.",
+      "id": "central-covariance",
+      "lean_fragment": "    let variance (f : ℝ → ℝ) : ℝ :=\n      integral (fun q => q ^ 2 * f q) - (integral (fun q => q * f q)) ^ 2\n    let covariance (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : ℝ :=\n      (variance laws.2.2 - variance laws.1 - variance laws.2.1) / 2\n    let determinant (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : ℝ :=\n      variance laws.1 * variance laws.2.1 - covariance laws ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each state is a positive trace-class operator of trace one. The states and their indicated mixture have finite quadrature second moments and integrable marginal entropy integrands $W_{\\rho,x}\\ln W_{\\rho,x}$ and $W_{\\rho,p}\\ln W_{\\rho,p}$, with $0\\ln 0=0$. The covariance determinant is positive by the Schrödinger–Robertson inequality. Means and covariances may differ, and the Wigner function may take negative values.",
+      "id": "functional-domain",
+      "lean_fragment": "    let defined (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : Prop :=\n      finite (fun q => q ^ 2 * laws.1 q) ∧\n      finite (fun q => q ^ 2 * laws.2.1 q) ∧\n      finite (fun q => q ^ 2 * laws.2.2 q) ∧\n      finite (entropyIntegrand laws.1) ∧ finite (entropyIntegrand laws.2.1) ∧\n      0 < variance laws.1 ∧ 0 < variance laws.2.1 ∧ 0 < determinant laws",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $F$ concave on its domain? That is, for every pair of one-mode states $\\rho_1,\\rho_2$ and every $\\lambda\\in[0,1]$ for which all three functional values are defined, does\n$$\nF\\bigl(\\lambda\\rho_1+(1-\\lambda)\\rho_2\\bigr)\\ge\n  \\lambda F(\\rho_1)+(1-\\lambda)F(\\rho_2)\n$$\nhold?",
+      "id": "binary-concavity",
+      "lean_fragment": "    ∀ (weightsOne weightsTwo : ℕ → ℝ) (wavesOne wavesTwo : ℕ → ℝ → ℂ) (weight : ℝ),\n      validEnsemble weightsOne wavesOne → validEnsemble weightsTwo wavesTwo →\n      0 ≤ weight → weight ≤ 1 →\n      let leftLaws := quadratureLaws weightsOne wavesOne\n      let rightLaws := quadratureLaws weightsTwo wavesTwo\n      let mixedLaws := (mixDensity weight leftLaws.1 rightLaws.1,\n        mixDensity weight leftLaws.2.1 rightLaws.2.1, mixDensity weight leftLaws.2.2 rightLaws.2.2)\n      defined leftLaws → defined rightLaws → defined mixedLaws →\n        weight * functional leftLaws + (1 - weight) * functional rightLaws ≤ functional mixedLaws",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78b3489fcd9d870c329291bda871dbb32642782c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents one-mode density operators by countable pure-state ensembles, constructs the quadrature laws and states the binary concavity inequality on its finite domain.",
+      "credit": "Anaelle Hertz, Michael G. Jabbour and Nicolas J. Cerf proposed general concavity in their 2017 paper. The fixed Trureturing dossier records the later written disproof using two displaced vacuum states.",
+      "motivation": "The authors investigated concavity to determine whether bounds on pure states for the covariance-corrected quadrature entropy extend to their mixtures. Central covariance records the correlations that distinguish this functional from the sum of the two marginal entropies.",
+      "statement": "Fix any $\\hbar>0$ and consider a single bosonic mode with canonical position and momentum quadratures $\\hat x$ and $\\hat p$, with $[\\hat x,\\hat p]=i\\hbar I$. For a density operator $\\rho$ on $L^2(\\mathbb R)$, let $W_{\\rho,x}$ and $W_{\\rho,p}$ be the position and momentum probability densities, equivalently the two marginals of the state's Wigner function. Define\n$$\nh(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt,\n\\qquad\nF(\\rho)=h(W_{\\rho,x})+h(W_{\\rho,p})\n  -\\frac12\\ln\\!\\left(\\frac{\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)}{\\det\\gamma(\\rho)}\\right).\n$$\nHere $\\gamma(\\rho)$ is the central covariance matrix. Its diagonal entries $\\sigma_x^2(\\rho)$ and $\\sigma_p^2(\\rho)$ are the two variances. Its off-diagonal entry is the symmetrized covariance\n$$\n\\sigma_{xp}(\\rho)=\\tfrac12\\langle\\hat x\\hat p+\\hat p\\hat x\\rangle_\\rho\n  -\\langle\\hat x\\rangle_\\rho\\langle\\hat p\\rangle_\\rho,\n\\qquad\n\\det\\gamma(\\rho)=\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)-\\sigma_{xp}(\\rho)^2 .\n$$\nThe symmetrized second moment is read in the quadratic-form sense when only the two quadrature second moments are known to be finite.\n\nIs $F$ concave on its domain? That is, for every pair of one-mode states $\\rho_1,\\rho_2$ and every $\\lambda\\in[0,1]$ for which all three functional values are defined, does\n$$\nF\\bigl(\\lambda\\rho_1+(1-\\lambda)\\rho_2\\bigr)\\ge\n  \\lambda F(\\rho_1)+(1-\\lambda)F(\\rho_2)\n$$\nhold?",
+      "title": "Hertz–Jabbour–Cerf conjecture on concavity of covariance-corrected quadrature entropy"
+    },
+    "zh": {
+      "contribution": "Lean 目标用可数纯态系综表示单模密度算符，由波函数构造所需的正交分量概率密度，并陈述定义域内两态混合的凹性不等式。",
+      "credit": "一般凹性由 Anaelle Hertz、Michael G. Jabbour 和 Nicolas J. Cerf 在二〇一七年的论文中提出。Trureturing 的固定档案记录了后来使用两个位移真空态给出的书面否证。",
+      "motivation": "原作者考察协方差修正的正交分量熵是否具有凹性，以判断能否将纯态上的熵下界推广到混合态。中心协方差记录了两个边缘熵之和未计入的相关性。",
+      "statement": "任取 $\\hbar>0$，考虑一个玻色模式，其位置和动量正交分量 $\\hat x$ 和 $\\hat p$ 满足 $[\\hat x,\\hat p]=i\\hbar I$。对 $L^2(\\mathbb R)$ 上的密度算符 $\\rho$，记 $W_{\\rho,x}$ 和 $W_{\\rho,p}$ 为位置和动量的概率密度，即该态的维格纳函数的两个边缘密度。定义\n$$\nh(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt,\n\\qquad\nF(\\rho)=h(W_{\\rho,x})+h(W_{\\rho,p})\n  -\\frac12\\ln\\!\\left(\\frac{\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)}{\\det\\gamma(\\rho)}\\right).\n$$\n这里 $\\gamma(\\rho)$ 是中心协方差矩阵。其对角元 $\\sigma_x^2(\\rho)$ 和 $\\sigma_p^2(\\rho)$ 为两个方差，非对角元为对称化协方差\n$$\n\\sigma_{xp}(\\rho)=\\tfrac12\\langle\\hat x\\hat p+\\hat p\\hat x\\rangle_\\rho\n  -\\langle\\hat x\\rangle_\\rho\\langle\\hat p\\rangle_\\rho,\n\\qquad\n\\det\\gamma(\\rho)=\\sigma_x^2(\\rho)\\,\\sigma_p^2(\\rho)-\\sigma_{xp}(\\rho)^2 .\n$$\n当只知道两个正交分量的二阶矩有限时，按二次型解释对称化二阶矩。\n\n$F$ 在其定义域上是否为凹函数？也就是说，对任意一对单模态 $\\rho_1,\\rho_2$ 及任意 $\\lambda\\in[0,1]$，只要三个泛函值均有定义，是否总有\n$$\nF\\bigl(\\lambda\\rho_1+(1-\\lambda)\\rho_2\\bigr)\\ge\n  \\lambda F(\\rho_1)+(1-\\lambda)F(\\rho_2)\n$$\n？",
+      "title": "赫茨、雅布尔和瑟夫关于协方差修正的正交分量熵凹性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204849-0C03-ConcavityOfCovarianceCorrectedQuadratureEntropy",
+  "review_scope": {
+    "boundary_cases": "Both endpoint weights give equality. A zero marginal density contributes zero to the entropy integrand. Finite second moments keep the covariance defined as a quadratic form, and the uncertainty relation keeps the determinant positive.",
+    "correspondence": {
+      "conclusion": "The value on the mixture is at least the weighted average of the two input values, with the weights ranging over the entire closed unit interval.",
+      "correspondence": "A normalized nonnegative countable ensemble determines a positive trace-one operator. Its Born densities for the two quadratures and their sum commute with mixing. The spectral expansion covers every density operator in the stated domain.",
+      "definitions": "Section Two defines the canonical quadratures, the symmetrized central covariance and the marginal entropies. The third law in Lean supplies the variance of the sum of the quadratures so that polarization recovers the same covariance.",
+      "hypotheses": "Both states and their indicated mixture must have finite quadrature second moments and absolutely integrable marginal entropy integrands. Strict positivity of the two variances and determinant follows for these physical states from the covariance uncertainty relation.",
+      "reviewer": "site-review-BHD7sRLLHePEANAWVjq461-UKR5C6fntm0OBnjtFaDE",
+      "scope": "This is the original one-mode general concavity question. The appendix gives an argument under common first and second moments. The fixed dossier supplies the later written counterexample to general concavity. The original attribution belongs to Hertz, Jabbour and Cerf.",
+      "source_statement": "The paragraph after equation thirty-three and the discussion after equation fifty-two assume general concavity. Appendix A, subsection three, tests the binary inequality and ends by explicitly leaving general concavity unproved."
+    },
+    "dependencies": "The correspondence uses spectral decomposition of positive trace-class operators, the normalized Fourier transform and its quadratic phase conjugation, linearity of measurement laws, covariance polarization and the Schrödinger–Robertson uncertainty relation.",
+    "domains": "The reduced Planck constant is positive. The state space is the one-mode complex square-integrable Hilbert space, with two independent density operators and real mixing weights. The entropy integrands and covariance calculation use the real line with Lebesgue measure.",
+    "nonvacuity": "A normalized vacuum Gaussian and its displaced versions have finite moments, integrable entropy integrands and a strictly positive covariance determinant. They give admissible input ensembles and nontrivial binary mixtures.",
+    "preparer": "site-publication-78b3489fcd9d870c329291bda871dbb32642782c",
+    "reviewer": "site-review-BHD7sRLLHePEANAWVjq461-UKR5C6fntm0OBnjtFaDE",
+    "source_sha256": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293",
+    "target_digest": "05931096df021252d03f1e69e3fad02ac7c7bb5b1ea72a43bc543969ccc06fff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anaelle Hertz",
+      "Michael G. Jabbour",
+      "Nicolas J. Cerf"
+    ],
+    "locator": "Section Three, subsection C, Equation Thirty-Three on page six and the discussion following Equation Fifty-Two on page eight. Appendix A, subsection Three, pages eleven to thirteen.",
+    "path": "README.md",
+    "prior_credit": "Hertz, Jabbour and Cerf raised the general concavity question. The Trureturing dossier gives a counterexample from two displaced vacuum states in its discussion of concavity.",
+    "revision": "78b3489fcd9d870c329291bda871dbb32642782c",
+    "sha256": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293"
+  },
+  "source_digest": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293",
+  "sources": {
+    "README.md": {
+      "sha256": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (hbar : ℝ), 0 < hbar →\n    let integral (f : ℝ → ℝ) : ℝ :=\n      MeasureTheory.integral MeasureTheory.MeasureSpace.volume f\n    let finite (f : ℝ → ℝ) : Prop :=\n      MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume\n    let fourier (chirp : ℝ) (wave : ℝ → ℂ) (p : ℝ) : ℂ :=\n      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun x : ℝ =>\n        Complex.exp ((((chirp * x ^ 2 / 2 - p * x) / hbar : ℝ) : ℂ) * Complex.I) * wave x)) /\n        (↑(Real.sqrt (2 * Real.pi * hbar)) : ℂ)\n    let validEnsemble (weights : ℕ → ℝ) (waves : ℕ → ℝ → ℂ) : Prop :=\n      (∀ i, 0 ≤ weights i) ∧ Summable weights ∧ tsum weights = 1 ∧\n      (∀ i, MeasureTheory.Integrable (waves i) MeasureTheory.MeasureSpace.volume ∧\n        finite (fun x => ‖waves i x‖ ^ 2) ∧ integral (fun x => ‖waves i x‖ ^ 2) = 1)\n    let density (weights : ℕ → ℝ) (waves : ℕ → ℝ → ℂ) (q : ℝ) : ℝ :=\n      tsum (fun i : ℕ => weights i * ‖waves i q‖ ^ 2)\n    let quadratureLaws (weights : ℕ → ℝ) (waves : ℕ → ℝ → ℂ) :\n        (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ) :=\n      (density weights waves, density weights (fun i => fourier 0 (waves i)),\n        density weights (fun i => fourier 1 (waves i)))\n    let mixDensity (weight : ℝ) (f g : ℝ → ℝ) (q : ℝ) : ℝ :=\n      weight * f q + (1 - weight) * g q\n    let variance (f : ℝ → ℝ) : ℝ :=\n      integral (fun q => q ^ 2 * f q) - (integral (fun q => q * f q)) ^ 2\n    let covariance (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : ℝ :=\n      (variance laws.2.2 - variance laws.1 - variance laws.2.1) / 2\n    let determinant (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : ℝ :=\n      variance laws.1 * variance laws.2.1 - covariance laws ^ 2\n    let entropyIntegrand (f : ℝ → ℝ) (q : ℝ) : ℝ := f q * Real.log (f q)\n    let defined (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : Prop :=\n      finite (fun q => q ^ 2 * laws.1 q) ∧\n      finite (fun q => q ^ 2 * laws.2.1 q) ∧\n      finite (fun q => q ^ 2 * laws.2.2 q) ∧\n      finite (entropyIntegrand laws.1) ∧ finite (entropyIntegrand laws.2.1) ∧\n      0 < variance laws.1 ∧ 0 < variance laws.2.1 ∧ 0 < determinant laws\n    let functional (laws : (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) : ℝ :=\n      -(integral (entropyIntegrand laws.1)) - integral (entropyIntegrand laws.2.1) -\n        (1 / 2 : ℝ) * Real.log (variance laws.1 * variance laws.2.1 / determinant laws)\n    ∀ (weightsOne weightsTwo : ℕ → ℝ) (wavesOne wavesTwo : ℕ → ℝ → ℂ) (weight : ℝ),\n      validEnsemble weightsOne wavesOne → validEnsemble weightsTwo wavesTwo →\n      0 ≤ weight → weight ≤ 1 →\n      let leftLaws := quadratureLaws weightsOne wavesOne\n      let rightLaws := quadratureLaws weightsTwo wavesTwo\n      let mixedLaws := (mixDensity weight leftLaws.1 rightLaws.1,\n        mixDensity weight leftLaws.2.1 rightLaws.2.1, mixDensity weight leftLaws.2.2 rightLaws.2.2)\n      defined leftLaws → defined rightLaws → defined mixedLaws →\n        weight * functional leftLaws + (1 - weight) * functional rightLaws ≤ functional mixedLaws\n",
+    "state": "preparing",
+    "target_digest": "05931096df021252d03f1e69e3fad02ac7c7bb5b1ea72a43bc543969ccc06fff"
+  },
+  "target_id": "proposition"
+}

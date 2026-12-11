@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero-weight index can carry any normalized integrable wave. The spectral representation therefore includes finite-rank states. A density version can be chosen arbitrarily on the null set where its nonnegative series fails to converge.",
+      "clause": "state-and-quadratures",
+      "conclusion": "The two arrays determine the laws of position, momentum and their sum. These laws depend only on each density operator, which makes the quantified ensemble representation independent of a choice of decomposition.",
+      "definitions": "Normalized waves and nonnegative weights of sum one define a positive trace-one operator. Squared wave magnitudes and squared magnitudes of their normalized Fourier transforms are the two Born densities, hence the Wigner marginals.",
+      "dependencies": "This uses the spectral decomposition of a positive trace-class operator on a separable space, the Born rule and the unitary momentum Fourier transform. The sum of weighted densities is integrable by monotone convergence and normalization.",
+      "hypotheses": "The ensemble hypotheses normalize all waves and justify the integral Fourier transform. For each positive-weight eigenvector, finite position second moment of the state implies finite position second moment of the wave. Cauchy–Schwarz against the reciprocal of one plus the squared position gives integrability.",
+      "nonvacuity": "A normalized vacuum wave can be used with a single nonzero weight. The law integrals are finite for this state and for its displaced copies.",
+      "quantifiers": "For every positive reduced Planck constant, the two sets of weights and waves range independently over countable ensembles. Any finite ensemble is included by assigning zero weights to the extra indices.",
+      "scope_and_credit": "Hertz, Jabbour and Cerf use one canonical mode in Section Two. The wave function and ensemble representation is the Lean encoding of this same physical state space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero density value, multiplication by that density gives zero. At zero covariance, the determinant is the product of variances and the logarithmic term vanishes.",
+      "clause": "entropy-and-functional",
+      "conclusion": "The Lean subtraction and fraction agree with equation thirty-three, including the sign, factor of one half and the use of the determinant as the denominator.",
+      "definitions": "Negative integrals of density times its natural logarithm give the position and momentum differential entropies. The functional subtracts half the logarithm of the product of the two variances divided by the central covariance determinant.",
+      "dependencies": "Section Two gives the marginal entropy convention and Section Three defines the functional. The Lean real logarithm is used together with the entropy integrand and explicit positivity assumptions.",
+      "hypotheses": "The two entropy integrands are integrable for all three evaluations. Positive variances and a positive determinant make the correction a finite real number.",
+      "nonvacuity": "A vacuum Gaussian has strictly positive marginal variances and integrable entropy integrands, so every term of the formula has a finite real value for this input.",
+      "quantifiers": "The functional is evaluated on the first state, the second state and their indicated mixture at each admissible parameter choice.",
+      "scope_and_credit": "Equation thirty-three is the covariance-corrected functional of Hertz, Jabbour and Cerf. The two marginal entropies only require the marginal probability laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quadratic form extends the product expression to the common domain for the second moments. When the covariance is zero, the determinant reduces to the product of variances.",
+      "clause": "central-covariance",
+      "conclusion": "The centered variance identity yields precisely the off-diagonal entry in equation three, with the product of means removed. The two by two determinant has the stated minus sign.",
+      "definitions": "The variance is the second moment less the square of the mean. Half the excess of the sum quadrature variance over the two individual variances gives the symmetrized central covariance. The determinant subtracts the square of that entry from the product of the diagonal entries.",
+      "dependencies": "Conjugating momentum by multiplication with the positive quadratic phase adds position to momentum. The frequency law at unit chirp therefore gives the sum quadrature, and polarization gives its covariance from the three variances.",
+      "hypotheses": "Finite second moments of position and momentum put the wave in the common quadratic-form domain and ensure a finite second moment for their sum.",
+      "nonvacuity": "For the vacuum Gaussian the two variances are positive and the symmetrized covariance is zero. The fixed dossier also exhibits a mixture with a nonzero covariance and a positive determinant.",
+      "quantifiers": "The central covariance and determinant are computed separately for each of the three state laws. The two states can have different means and different covariance matrices.",
+      "scope_and_credit": "The original covariance convention comes from Hertz, Jabbour and Cerf in Section Two, subsection A. The use of the sum quadrature records the same symmetrized form in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero density has zero entropy integrand. The uncertainty relation guarantees a positive determinant at both endpoints and throughout the domain.",
+      "clause": "functional-domain",
+      "conclusion": "The domain hypotheses protect each integral and the logarithm of the covariance ratio in the frozen functional. The admissible mixtures can have different input means and covariances.",
+      "definitions": "The first three integrability conditions cover the second moments of position, momentum and their sum. The next two cover the two marginal entropy integrands. The remaining conditions ensure strictly positive diagonal variances and determinant.",
+      "dependencies": "Normalization, finiteness of quadratic forms on the shared position and momentum domain, and the covariance uncertainty bound in equation five justify the domain correspondence.",
+      "hypotheses": "For normalized states, finite position and momentum second moments imply finite first moments and a finite second moment of the sum. For a positive reduced Planck constant the Schrödinger–Robertson bound makes the determinant strictly positive and implies both variances are positive.",
+      "nonvacuity": "Gaussian vacuum states and their finite displaced mixtures have the required moment and entropy finiteness. The vacuum itself has a strictly positive covariance determinant.",
+      "quantifiers": "The finite-domain conditions apply to both input states and the particular mixture for every allowed weight.",
+      "scope_and_credit": "The freedom to allow negative values of the joint Wigner function is stated in the original covariance-bound discussion. The two marginal probability laws remain well defined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights zero and one give equality and the same is true when the input states agree. Unequal input means are allowed and their effect on the mixture covariance is retained.",
+      "clause": "binary-concavity",
+      "conclusion": "The source places the mixed-state functional on the greater side of the inequality. Lean expresses this with the weighted sum on the left of its less-than-or-equal relation.",
+      "definitions": "The mixture is the convex combination of the two density operators. Each of the three probability laws for the mixture is the same combination of the corresponding input laws.",
+      "dependencies": "Linearity of the Born probability laws passes the state mixture through to all three densities. The mixture covariance is then calculated from those laws with its own mean.",
+      "hypotheses": "The two ensembles are valid, the mixing weight and its complement are nonnegative, and the two input values and the mixture value lie in the stated domain.",
+      "nonvacuity": "Distinct displaced Gaussian states give admissible interior weights. The fixed dossier records a strict reversal for one such pair, so the general claim has a substantive mathematical answer.",
+      "quantifiers": "The inequality is universally quantified over positive reduced Planck constants, two independently chosen one-mode states and every real mixture weight between zero and one inclusive.",
+      "scope_and_credit": "Appendix A, subsection three, explicitly leaves the general case open. The common-moment calculation is restricted. The later Trureturing dossier records the written disproof of the general claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da5a04bee3d7aef355f53310ca0085e223826b460dec6fc73fe06862a146a115",
+  "repository": "lean4human/L4H-20261211-204849-0C03-ConcavityOfCovarianceCorrectedQuadratureEntropy",
+  "reviewer_operation": "site-review-BHD7sRLLHePEANAWVjq461-UKR5C6fntm0OBnjtFaDE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the original one-mode question in Section Three, subsection C, and Appendix A, subsection three, including the direction tested with binary mixtures on page twelve. The clauses account for the state space, both marginal entropies, the centered covariance and determinant, the finite domain at all three states, and the universal binary concavity inequality. The original argument under common first and second moments and the proposed lower bound in equation twenty-five have separate scopes.",
+  "source_digest": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293",
+  "target_id": "proposition"
+}
