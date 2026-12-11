@@ -24,6 +24,30 @@
           "value": "原文以凹性为前提，试图把纯态上的下界推广到混合态。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoint weights give equality. A zero marginal density contributes zero to the entropy integrand. Finite second moments keep the covariance defined as a quadratic form, and the uncertainty relation keeps the determinant positive.",
+        "correspondence": {
+          "conclusion": "The value on the mixture is at least the weighted average of the two input values, with the weights ranging over the entire closed unit interval.",
+          "correspondence": "A normalized nonnegative countable ensemble determines a positive trace-one operator. Its Born densities for the two quadratures and their sum commute with mixing. The spectral expansion covers every density operator in the stated domain.",
+          "definitions": "Section Two defines the canonical quadratures, the symmetrized central covariance and the marginal entropies. The third law in Lean supplies the variance of the sum of the quadratures so that polarization recovers the same covariance.",
+          "hypotheses": "Both states and their indicated mixture must have finite quadrature second moments and absolutely integrable marginal entropy integrands. Strict positivity of the two variances and determinant follows for these physical states from the covariance uncertainty relation.",
+          "reviewer": "site-review-BHD7sRLLHePEANAWVjq461-UKR5C6fntm0OBnjtFaDE",
+          "scope": "This is the original one-mode general concavity question. The appendix gives an argument under common first and second moments. The fixed dossier supplies the later written counterexample to general concavity. The original attribution belongs to Hertz, Jabbour and Cerf.",
+          "source_statement": "The paragraph after equation thirty-three and the discussion after equation fifty-two assume general concavity. Appendix A, subsection three, tests the binary inequality and ends by explicitly leaving general concavity unproved."
+        },
+        "dependencies": "The correspondence uses spectral decomposition of positive trace-class operators, the normalized Fourier transform and its quadratic phase conjugation, linearity of measurement laws, covariance polarization and the Schrödinger–Robertson uncertainty relation.",
+        "domains": "The reduced Planck constant is positive. The state space is the one-mode complex square-integrable Hilbert space, with two independent density operators and real mixing weights. The entropy integrands and covariance calculation use the real line with Lebesgue measure.",
+        "evidence": {
+          "audit_sha256": "0333d2e02b9051183b8b526228326093cd9f248c663c301dfdc4a55aa8877887",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da5a04bee3d7aef355f53310ca0085e223826b460dec6fc73fe06862a146a115"
+        },
+        "nonvacuity": "A normalized vacuum Gaussian and its displaced versions have finite moments, integrable entropy integrands and a strictly positive covariance determinant. They give admissible input ensembles and nontrivial binary mixtures.",
+        "preparer": "site-publication-78b3489fcd9d870c329291bda871dbb32642782c",
+        "reviewer": "site-review-BHD7sRLLHePEANAWVjq461-UKR5C6fntm0OBnjtFaDE",
+        "source_sha256": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293",
+        "target_digest": "05931096df021252d03f1e69e3fad02ac7c7bb5b1ea72a43bc543969ccc06fff"
+      },
       "source": {
         "authors": [
           "Anaelle Hertz",
@@ -36,7 +60,7 @@
         "revision": "78b3489fcd9d870c329291bda871dbb32642782c",
         "sha256": "fb11d19f491f1c7ae6e589db142d55fb0895744135e1d5fc6eddcfb46afa4293"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05931096df021252d03f1e69e3fad02ac7c7bb5b1ea72a43bc543969ccc06fff"
     }
   }
